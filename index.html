@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DSP COMMAND</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#137a2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DSP COMMAND">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="dsp-logo.png">
+<style>
+:root{--green:#137a2f;--dark:#10351d;--soft:#f4f8f4;--line:#dfe8df;--gold:#b48b3a}*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f6f7f6;color:#1b1f1c}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.side{background:#0f2d19;color:#fff;padding:18px;position:sticky;top:0;height:100vh;overflow:auto}.brand{background:#fff;border-radius:16px;padding:12px;margin-bottom:18px}.brand img{width:100%;display:block}.side h1{font-size:20px;margin:8px 0 2px}.side p{font-size:12px;margin:0 0 14px;color:#cfe1d1}.nav button{display:block;width:100%;text-align:left;padding:11px 12px;margin:6px 0;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer;font-size:14px}.nav button.active,.nav button:hover{background:#1d7b38}.main{padding:22px}.topbar{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}.topbar h2{margin:0;color:var(--dark)}.contact{font-size:13px;color:#355}.cards{display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));gap:14px;margin-bottom:18px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.04)}.card b{font-size:13px;color:#5b675d}.card .num{font-size:28px;font-weight:800;color:var(--green);margin-top:8px}.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}label{font-size:12px;font-weight:700;color:#3d4a40;display:block;margin:10px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #cfdacf;border-radius:10px;background:#fff;font-size:14px}textarea{min-height:78px}button.primary{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;margin-top:12px}button.secondary{background:#eef5ee;color:#123;border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;margin:4px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}th,td{border-bottom:1px solid #e7eee7;padding:10px;text-align:left;font-size:13px}th{background:#eff6ef;color:#183b20}.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer}.tab.active{background:var(--green);color:#fff}.pill{display:inline-block;background:#eef7ee;border:1px solid #d8ead8;color:#17642b;border-radius:999px;padding:4px 8px;font-size:12px}.actions button{border:0;background:#fff;color:#b00020;cursor:pointer}.small{font-size:12px;color:#617064}.ai-box{background:#102d1a;color:#fff;border-radius:18px;padding:18px}.ai-box textarea{background:#fff;color:#111}.result{white-space:pre-wrap;background:#f2f7f2;border-radius:12px;padding:12px;margin-top:10px;color:#132}.searchbar{display:flex;gap:8px;align-items:center}.searchbar input{min-width:280px}.searchbar select{min-width:150px}.search-hit{cursor:pointer}.search-hit:hover{background:#f3faf3}.footer{margin-top:25px;color:#6b746c;font-size:12px}.status{display:inline-block;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700}.online{background:#e8f7ed;color:#17642b}.offline{background:#fff3cd;color:#7a5500}.danger{background:#fff1f1;color:#a00000}@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:relative;height:auto}.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}.topbar{display:block}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="brand"><img src="dsp-logo.png" alt="Dalsimer Spitz & Peck Logo"></div>
+  <h1>DSP COMMAND</h1><p>Business Intelligence & Operations Center</p>
+  <div class="nav" id="nav"></div>
+</aside>
+<main class="main">
+  <div class="topbar"><div><h2 id="title">Dashboard</h2><div class="small">Dalsimer Spitz & Peck Floral & Event Decorators</div></div><div class="searchbar"><input id="globalSearch" placeholder="Search DSP COMMAND..." onkeydown="if(event.key==='Enter') runSearch()"><select id="globalSalesFilter"><option value="">All Salespeople</option><option>Brian</option><option>Bobby</option><option>Steven</option><option>John</option><option>Maddy</option></select><button class="secondary" onclick="runSearch()">Search</button></div><div class="contact"><span id="netStatus" class="status online">Online</span><br>dalsimerspitzandpeck.com<br><b>info@dspfloral.com</b></div></div>
+
+  <section id="Dashboard" class="section active">
+    <div class="cards" id="cards"></div>
+    <div class="grid"><div class="panel"><h3>Upcoming Events</h3><table id="dashEvents"></table></div><div class="panel"><h3>Top Venue / Lead Sources</h3><table id="dashVenues"></table></div></div>
+  </section>
+
+  <section id="Leads" class="section"><div class="panel"><h3>Add Lead</h3><form id="leadForm" class="grid"></form></div><div class="panel"><h3>Lead Pipeline</h3><table id="leadTable"></table></div></section>
+  <section id="Schedule" class="section"><div class="panel"><h3>Add Weekly Event Schedule</h3><form id="eventForm" class="grid"></form></div><div class="panel"><h3>Weekly Schedule</h3><table id="eventTable"></table></div></section>
+  <section id="Production" class="section"><div class="panel"><h3>Production Worksheet</h3><form id="prodForm" class="grid"></form></div><div class="panel"><h3>Flower / Equipment / Personal Flowers</h3><table id="prodTable"></table></div></section>
+  <section id="Venues" class="section"><div class="panel"><h3>Add Venue / Recommended Account</h3><form id="venueForm" class="grid"></form></div><div class="panel"><h3>Venue CRM</h3><table id="venueTable"></table></div></section>
+  <section id="Sales Team" class="section"><div class="panel"><h3>Salespeople</h3><p class="small">Preloaded: Brian, Bobby, Steven, John, Maddy</p><table id="salesTable"></table></div></section>
+  <section id="Labor" class="section"><div class="tabs"><button class="tab active" onclick="laborMode='weekly';renderLabor()">Weekly Labor</button><button class="tab" onclick="laborMode='monthly';renderLabor()">Monthly Labor</button></div><div class="panel"><h3 id="laborTitle">Weekly Labor Entry</h3><form id="laborForm" class="grid"></form></div><div class="panel"><h3>Labor Records</h3><table id="laborTable"></table></div></section>
+  <section id="Financials" class="section"><div class="panel"><h3>Monthly Financial Entry</h3><form id="finForm" class="grid"></form></div><div class="panel"><h3>Financial Records</h3><table id="finTable"></table></div></section>
+  <section id="Overhead" class="section"><div class="panel"><h3>Monthly Overhead Entry</h3><form id="overForm" class="grid"></form></div><div class="panel"><h3>Overhead Records</h3><table id="overTable"></table></div></section>
+  <section id="Reports" class="section"><div class="panel"><h3>Owner Reports</h3><div id="reports"></div></div></section>
+  <section id="Search" class="section"><div class="panel"><h3>Universal Search</h3><p class="small">Search all saved leads, schedules, production worksheets, venues, labor, financials, and overhead.</p><div class="searchbar"><input id="searchPageInput" placeholder="Search client, venue, date, amount, notes..." onkeydown="if(event.key==='Enter') runSearch(true)"><select id="searchSalesFilter"><option value="">All Salespeople</option><option>Brian</option><option>Bobby</option><option>Steven</option><option>John</option><option>Maddy</option></select><button class="primary" onclick="runSearch(true)">Search</button><button class="secondary" onclick="clearSearch()">Clear</button></div><div style="margin-top:10px"><span class="small"><b>Quick salesperson search:</b></span> <button class="secondary" onclick="searchSalesperson('Brian')">Brian</button><button class="secondary" onclick="searchSalesperson('Bobby')">Bobby</button><button class="secondary" onclick="searchSalesperson('Steven')">Steven</button><button class="secondary" onclick="searchSalesperson('John')">John</button><button class="secondary" onclick="searchSalesperson('Maddy')">Maddy</button></div></div><div class="panel"><h3>Search Results</h3><table id="searchResults"><tr><th>Category</th><th>Best Match</th><th>Details</th></tr></table></div></section>
+
+  <section id="Backup" class="section">
+    <div class="panel">
+      <h3>Online / Offline Data</h3>
+      <p class="small">DSP COMMAND saves data locally on this device first, so it can work without Wi-Fi after the first install. For cloud backup, export the data file and save it to iCloud Drive under your Apple ID.</p>
+      <div class="grid">
+        <div>
+          <label>Apple ID / iCloud Email Label</label>
+          <input id="appleIdEmail" placeholder="example@icloud.com or your Apple ID email">
+          <button class="primary" onclick="saveAppleId()">Save Apple ID Label</button>
+        </div>
+        <div>
+          <label>Last Backup</label>
+          <input id="lastBackup" readonly>
+        </div>
+      </div>
+      <button class="primary" onclick="exportBackup()">Export Backup File</button>
+      <button class="secondary" onclick="document.getElementById('importFile').click()">Import Backup File</button>
+      <input id="importFile" type="file" accept="application/json,.json" style="display:none" onchange="importBackup(event)">
+      <p class="small"><b>iPhone use:</b> tap Export Backup File, then save the file to Files → iCloud Drive. To restore on another device, open DSP COMMAND there and import that file.</p>
+    </div>
+    <div class="panel">
+      <h3>Offline Install Instructions</h3>
+      <p class="small">Open the GitHub Pages link in Safari, tap Share, then Add to Home Screen. Open it once while online. After that, the app shell, logo, and saved data will work offline on that device.</p>
+    </div>
+  </section>
+  <section id="AI Insights" class="section"><div class="ai-box"><h3>DSP AI Insights</h3><p>Ask about leads, bookings, events, labor, financials, venues, or overhead. This version analyzes the data saved in this browser.</p><textarea id="aiQ" placeholder="Example: Which salesperson has the most booked revenue?"></textarea><button class="primary" onclick="askAI()">Analyze</button><div id="aiResult" class="result"></div></div></section>
+  <div class="footer">DSP COMMAND v7 PWA • Online/offline ready • Local device storage + iCloud Drive backup export</div>
+</main>
+</div>
+<script>
+const sections=['Dashboard','Leads','Schedule','Production','Venues','Sales Team','Labor','Financials','Overhead','Reports','Search','Backup','AI Insights'];
+const sales=['Brian','Bobby','Steven','John','Maddy']; const locations=['Valley Stream','Huntington','Livingston NJ','Virtual'];
+const money=n=>'$'+(Number(n||0)).toLocaleString(); const pct=n=>(Number(n||0)).toFixed(1)+'%';
+const load=(k,d=[])=>JSON.parse(localStorage.getItem('dsp_'+k)||JSON.stringify(d)); const save=(k,v)=>localStorage.setItem('dsp_'+k,JSON.stringify(v));
+let laborMode='weekly';
+let data={leads:load('leads'),events:load('events'),prod:load('prod'),venues:load('venues'),labor:load('labor'),fin:load('fin'),over:load('over')};
+function nav(){document.getElementById('nav').innerHTML=sections.map(s=>`<button onclick="show('${s}')" ${s=='Dashboard'?'class="active"':''}>${s}</button>`).join('')}
+function show(s){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(s).classList.add('active');document.getElementById('title').textContent=s;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.textContent==s));renderAll()}
+function input(name,label,type='text',opts){return `<div><label>${label}</label>${opts?`<select name="${name}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`:`<input name="${name}" type="${type}">`}</div>`}
+function text(name,label){return `<div><label>${label}</label><textarea name="${name}"></textarea></div>`}
+function form(id,fields,cb){document.getElementById(id).innerHTML=fields.join('')+`<div><button class="primary">Save</button></div>`;document.getElementById(id).onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target).entries());cb(o);e.target.reset();renderAll()}}
+function del(k,i){data[k].splice(i,1);save(k,data[k]);renderAll()}
+function table(id,cols,rows,k){document.getElementById(id).innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'<th></th></tr>'+rows.map((r,i)=>'<tr>'+r.map(x=>`<td>${x||''}</td>`).join('')+`<td class="actions"><button onclick="del('${k}',${i})">Delete</button></td></tr>`).join('')}
+function initForms(){
+form('leadForm',[input('date','Lead Date','date'),input('client','Client Name'),input('venue','Venue'),input('source','Lead Source / Recommended Account'),input('venueContact','Venue Salesperson'),input('salesperson','DSP Salesperson','text',sales),input('apptDate','Appointment Date','date'),input('apptType','Appointment Type','text',['In Person','Virtual']),input('location','Visited Location','text',locations),input('estimate','Estimate Amount','number'),input('status','Status','text',['New Lead','Appointment Made','Estimate Given','Booked','Lost']),text('notes','Notes')],o=>{data.leads.push(o);save('leads',data.leads)});
+form('eventForm',[input('date','Event Date','date'),input('client','Client'),input('venue','Venue'),input('salesperson','Salesperson','text',sales),input('contract','Contract Amount','number'),input('access','Access Time','time'),input('photo','Photo Time','time'),input('ceremony','Ceremony Time','time'),input('strip','Strip Time','time'),input('crew','Crew Count','number'),input('truck','Truck Assignment'),text('notes','Schedule Notes')],o=>{data.events.push(o);save('events',data.events)});
+form('prodForm',[input('date','Event Date','date'),input('client','Client'),input('designer','Designer'),text('flowers','Flower Worksheet'),text('equipment','Equipment Worksheet'),text('personal','Personal Flowers'),input('status','Status','text',['Not Started','In Production','Complete','Loaded','Delivered'])],o=>{data.prod.push(o);save('prod',data.prod)});
+form('venueForm',[input('venue','Venue / Account'),input('location','Location'),input('contact','Sales Contact'),input('email','Email','email'),input('phone','Phone'),input('commission','Commission %','number'),text('notes','Relationship Notes')],o=>{data.venues.push(o);save('venues',data.venues)});
+form('finForm',[input('month','Month','month'),input('revenue','Revenue','number'),input('flower','Flower Cost','number'),input('labor','Labor Cost','number'),input('misc','Misc Costs','number')],o=>{data.fin.push(o);save('fin',data.fin)});
+form('overForm',[input('month','Month','month'),input('rent','Rents','number'),input('utilities','Utilities: electric/gas/water','number'),input('phoneInternet','Phone + Internet','number'),input('insurance','Insurance','number'),input('health','Health Insurance','number'),input('vehicles','Gas / Vehicles','number'),input('other','Other Overhead','number')],o=>{data.over.push(o);save('over',data.over)});
+renderLaborForm();
+}
+function renderLaborForm(){let weekly=[input('period','Week Starting','date'),input('install','Install Labor','number'),input('breakdown','Breakdown Labor','number'),input('drivers','Drivers','number'),input('overtime','Overtime','number'),input('notes','Notes')];let monthly=[input('period','Month','month'),input('office','Office Payroll','number'),input('field','Field Labor','number'),input('drivers','Drivers','number'),input('overtime','Overtime','number'),input('taxes','Payroll Taxes','number')];form('laborForm',(laborMode=='weekly'?weekly:monthly),o=>{o.mode=laborMode;data.labor.push(o);save('labor',data.labor)})}
+function renderLabor(){document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('active',(i==0&&laborMode=='weekly')||(i==1&&laborMode=='monthly')));document.getElementById('laborTitle').textContent=laborMode=='weekly'?'Weekly Labor Entry':'Monthly Labor Entry';renderLaborForm();renderAll()}
+function renderAll(){
+let booked=data.leads.filter(l=>l.status=='Booked');let rev=booked.reduce((a,l)=>a+Number(l.estimate||0),0)+data.events.reduce((a,e)=>a+Number(e.contract||0),0);let leadCount=data.leads.length;let close=leadCount?booked.length/leadCount*100:0;let over=data.over.reduce((a,o)=>a+['rent','utilities','phoneInternet','insurance','health','vehicles','other'].reduce((s,k)=>s+Number(o[k]||0),0),0);let flower=data.fin.reduce((a,f)=>a+Number(f.flower||0),0);let labor=data.fin.reduce((a,f)=>a+Number(f.labor||0),0)+data.labor.reduce((a,l)=>a+Object.keys(l).filter(k=>!['period','mode','notes'].includes(k)).reduce((s,k)=>s+Number(l[k]||0),0),0);
+document.getElementById('cards').innerHTML=[['Revenue',money(rev)],['Leads',leadCount],['Bookings',booked.length],['Close Rate',pct(close)],['Flower Cost',money(flower)],['Labor',money(labor)],['Overhead',money(over)],['Net Est.',money(rev-flower-labor-over)]].map(c=>`<div class="card"><b>${c[0]}</b><div class="num">${c[1]}</div></div>`).join('');
+table('leadTable',['Date','Client','Venue','Source','Venue Contact','Salesperson','Appt','Type','Location','Estimate','Status'],data.leads.map(l=>[l.date,l.client,l.venue,l.source,l.venueContact,l.salesperson,l.apptDate,l.apptType,l.location,money(l.estimate),`<span class="pill">${l.status}</span>`]),'leads');
+table('eventTable',['Date','Client','Venue','Sales','Contract','Access','Photo','Ceremony','Strip','Crew','Truck'],data.events.map(e=>[e.date,e.client,e.venue,e.salesperson,money(e.contract),e.access,e.photo,e.ceremony,e.strip,e.crew,e.truck]),'events');
+table('prodTable',['Date','Client','Designer','Flowers','Equipment','Personal Flowers','Status'],data.prod.map(p=>[p.date,p.client,p.designer,p.flowers,p.equipment,p.personal,`<span class="pill">${p.status}</span>`]),'prod');
+table('venueTable',['Venue','Location','Contact','Email','Phone','Commission','Notes'],data.venues.map(v=>[v.venue,v.location,v.contact,v.email,v.phone,(v.commission||10)+'%',v.notes]),'venues');
+table('laborTable',['Mode','Period','Office','Field/Install','Breakdown','Drivers','Overtime','Taxes'],data.labor.map(l=>[l.mode,l.period,money(l.office),money(l.field||l.install),money(l.breakdown),money(l.drivers),money(l.overtime),money(l.taxes)]),'labor');
+table('finTable',['Month','Revenue','Flower','Labor','Misc','Gross Est.'],data.fin.map(f=>[f.month,money(f.revenue),money(f.flower),money(f.labor),money(f.misc),money(Number(f.revenue||0)-Number(f.flower||0)-Number(f.labor||0)-Number(f.misc||0))]),'fin');
+table('overTable',['Month','Rents','Utilities','Phone/Internet','Insurance','Health','Gas/Vehicles','Other'],data.over.map(o=>[o.month,money(o.rent),money(o.utilities),money(o.phoneInternet),money(o.insurance),money(o.health),money(o.vehicles),money(o.other)]),'over');
+document.getElementById('dashEvents').innerHTML='<tr><th>Date</th><th>Venue</th><th>Client</th><th>Photo</th><th>Strip</th></tr>'+data.events.slice(-8).map(e=>`<tr><td>${e.date}</td><td>${e.venue}</td><td>${e.client}</td><td>${e.photo}</td><td>${e.strip}</td></tr>`).join('');
+let sources={};data.leads.forEach(l=>sources[l.source||'Unknown']=(sources[l.source||'Unknown']||0)+Number(l.estimate||0));document.getElementById('dashVenues').innerHTML='<tr><th>Source</th><th>Value</th></tr>'+Object.entries(sources).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>`<tr><td>${x[0]}</td><td>${money(x[1])}</td></tr>`).join('');
+document.getElementById('salesTable').innerHTML='<tr><th>Salesperson</th><th>Leads</th><th>Bookings</th><th>Booked Revenue</th><th>Close Rate</th></tr>'+sales.map(s=>{let ls=data.leads.filter(l=>l.salesperson==s),bs=ls.filter(l=>l.status=='Booked');return `<tr><td>${s}</td><td>${ls.length}</td><td>${bs.length}</td><td>${money(bs.reduce((a,l)=>a+Number(l.estimate||0),0))}</td><td>${pct(ls.length?bs.length/ls.length*100:0)}</td></tr>`}).join('');
+document.getElementById('reports').innerHTML=`<div class="cards"><div class="card"><b>Estimated Net</b><div class="num">${money(rev-flower-labor-over)}</div></div><div class="card"><b>Labor %</b><div class="num">${pct(rev?labor/rev*100:0)}</div></div><div class="card"><b>Flower %</b><div class="num">${pct(rev?flower/rev*100:0)}</div></div><div class="card"><b>Overhead %</b><div class="num">${pct(rev?over/rev*100:0)}</div></div></div>`;
+}
+
+function recordSummary(category,o){
+  if(category=='Leads') return [o.client||'', o.venue||'', o.salesperson||'', o.status||'', money(o.estimate)].filter(Boolean).join(' • ');
+  if(category=='Schedule') return [o.date||'', o.client||'', o.venue||'', 'Access '+(o.access||''), 'Photo '+(o.photo||''), 'Strip '+(o.strip||'')].filter(Boolean).join(' • ');
+  if(category=='Production') return [o.date||'', o.client||'', o.designer||'', o.status||''].filter(Boolean).join(' • ');
+  if(category=='Venues') return [o.venue||'', o.contact||'', o.email||'', o.phone||''].filter(Boolean).join(' • ');
+  if(category=='Labor') return [o.mode||'', o.period||'', 'Total '+money(Object.keys(o).filter(k=>!['period','mode','notes'].includes(k)).reduce((s,k)=>s+Number(o[k]||0),0))].filter(Boolean).join(' • ');
+  if(category=='Financials') return [o.month||'', 'Revenue '+money(o.revenue), 'Flower '+money(o.flower), 'Labor '+money(o.labor)].filter(Boolean).join(' • ');
+  if(category=='Overhead') return [o.month||'', 'Rent '+money(o.rent), 'Utilities '+money(o.utilities), 'Insurance '+money(o.insurance)].filter(Boolean).join(' • ');
+  return Object.values(o).join(' • ');
+}
+function searchableRecords(){
+  return [
+    ['Leads', data.leads], ['Schedule', data.events], ['Production', data.prod], ['Venues', data.venues],
+    ['Labor', data.labor], ['Financials', data.fin], ['Overhead', data.over], ['Sales Team', sales.map(name=>({salesperson:name,name}))]
+  ].flatMap(([category,items])=>items.map((item,index)=>({category,item,index,text:JSON.stringify(item).toLowerCase(),summary:recordSummary(category,item)})));
+}
+function runSearch(fromPage=false){
+  const top=document.getElementById('globalSearch');
+  const page=document.getElementById('searchPageInput');
+  let q=(fromPage && page ? page.value : top.value).trim().toLowerCase();
+  if(!q && page) q=page.value.trim().toLowerCase();
+  const globalSales=document.getElementById('globalSalesFilter');
+  const pageSales=document.getElementById('searchSalesFilter');
+  let selectedSales=(fromPage && pageSales ? pageSales.value : (globalSales ? globalSales.value : ''));
+  if(!selectedSales && pageSales) selectedSales=pageSales.value;
+  if(!q && !selectedSales){show('Search');document.getElementById('searchResults').innerHTML='<tr><th>Category</th><th>Best Match</th><th>Details</th></tr><tr><td colspan="3">Enter a search term or choose a salesperson.</td></tr>';return}
+  if(page) page.value=q; if(top) top.value=q; if(globalSales) globalSales.value=selectedSales; if(pageSales) pageSales.value=selectedSales;
+  const terms=q.split(/\s+/).filter(Boolean);
+  const salesTerm=selectedSales.toLowerCase();
+  const results=searchableRecords().filter(r=>{
+    const matchesText=terms.length?terms.every(t=>r.text.includes(t)):true;
+    const matchesSales=salesTerm?r.text.includes(salesTerm):true;
+    return matchesText && matchesSales;
+  }).slice(0,100);
+  show('Search');
+  const rows=results.map(r=>`<tr class="search-hit" onclick="show('${r.category}')"><td><b>${r.category}</b></td><td>${r.summary}</td><td>${Object.entries(r.item).map(([k,v])=>v?`<span class="pill">${k}: ${v}</span>`:'').join(' ')}</td></tr>`).join('');
+  document.getElementById('searchResults').innerHTML='<tr><th>Category</th><th>Best Match</th><th>Details</th></tr>'+(rows||`<tr><td colspan="3">No results found for <b>${q}</b>.</td></tr>`);
+}
+function clearSearch(){
+  document.getElementById('globalSearch').value='';
+  const gs=document.getElementById('globalSalesFilter'); if(gs) gs.value='';
+  const ss=document.getElementById('searchSalesFilter'); if(ss) ss.value='';
+  const page=document.getElementById('searchPageInput'); if(page) page.value='';
+  document.getElementById('searchResults').innerHTML='<tr><th>Category</th><th>Best Match</th><th>Details</th></tr>';
+}
+
+function searchSalesperson(name){
+  show('Search');
+  const page=document.getElementById('searchPageInput'); if(page) page.value='';
+  const top=document.getElementById('globalSearch'); if(top) top.value='';
+  const gs=document.getElementById('globalSalesFilter'); if(gs) gs.value=name;
+  const ss=document.getElementById('searchSalesFilter'); if(ss) ss.value=name;
+  runSearch(true);
+}
+
+function askAI(){let q=document.getElementById('aiQ').value.toLowerCase();let answer=''; if(q.includes('sales')) answer=document.getElementById('salesTable').innerText; else if(q.includes('labor')) answer='Total labor tracked: '+document.querySelector('#cards .card:nth-child(6) .num').innerText; else if(q.includes('overhead')) answer='Total overhead tracked: '+document.querySelector('#cards .card:nth-child(7) .num').innerText; else if(q.includes('venue')||q.includes('source')) answer=document.getElementById('dashVenues').innerText; else answer='Current snapshot:\n'+document.getElementById('cards').innerText+'\n\nTip: ask about salesperson, labor, overhead, venue, source, bookings, or financials.';document.getElementById('aiResult').textContent=answer}
+
+function updateNetStatus(){
+  const el=document.getElementById('netStatus');
+  if(!el) return;
+  el.textContent=navigator.onLine?'Online':'Offline';
+  el.className='status '+(navigator.onLine?'online':'offline');
+}
+window.addEventListener('online',updateNetStatus);
+window.addEventListener('offline',updateNetStatus);
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+function allDSPData(){return {version:'DSP_COMMAND_v7', exportedAt:new Date().toISOString(), appleId:localStorage.getItem('dsp_appleId')||'', data:data};}
+function saveAppleId(){
+  const v=document.getElementById('appleIdEmail').value.trim();
+  localStorage.setItem('dsp_appleId',v);
+  alert('Apple ID label saved on this device.');
+}
+function loadBackupFields(){
+  const a=document.getElementById('appleIdEmail'); if(a) a.value=localStorage.getItem('dsp_appleId')||'';
+  const b=document.getElementById('lastBackup'); if(b) b.value=localStorage.getItem('dsp_lastBackup')||'No backup exported yet';
+}
+function exportBackup(){
+  const payload=JSON.stringify(allDSPData(),null,2);
+  const blob=new Blob([payload],{type:'application/json'});
+  const a=document.createElement('a');
+  const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+  a.href=URL.createObjectURL(blob);
+  a.download='DSP_COMMAND_backup_'+stamp+'.json';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+  localStorage.setItem('dsp_lastBackup',new Date().toLocaleString());
+  loadBackupFields();
+}
+function importBackup(evt){
+  const file=evt.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const imported=JSON.parse(reader.result);
+      const d=imported.data||imported;
+      ['leads','events','prod','venues','labor','fin','over'].forEach(k=>{ if(Array.isArray(d[k])){ data[k]=d[k]; save(k,data[k]); }});
+      if(imported.appleId) localStorage.setItem('dsp_appleId',imported.appleId);
+      localStorage.setItem('dsp_lastBackup','Imported '+new Date().toLocaleString());
+      loadBackupFields(); renderAll(); alert('Backup imported successfully.');
+    }catch(e){ alert('Import failed. Please choose a valid DSP COMMAND backup JSON file.'); }
+  };
+  reader.readAsText(file);
+  evt.target.value='';
+}
+
+nav();initForms();renderAll();updateNetStatus();loadBackupFields();
+</script>
+</body></html>
